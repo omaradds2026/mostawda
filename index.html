@@ -58,6 +58,21 @@ th,td{border-bottom:1px solid #262626;padding:10px;text-align:right;font-size:14
 <button onclick="disp.value+='1'">1</button><button onclick="disp.value+='2'">2</button><button onclick="disp.value+='3'">3</button><button onclick="disp.value+='0'">0</button></div></div>
 </div>
 <script>
+const URL="https://script.google.com/macros/s/AKfycbx3etc8zWRWuvdNqeJ3JzCS7IIrmDhx1emCxzKThBYkyWNXXEIqtckLXMbfJ6ATWcwvPA/exec";
+let prices=[],logs=[];
+window.onload=()=>{if(localStorage.getItem("alsayed")==="1"){loginBox.style.display="none";mainApp.style.display="block";load()}};
+function login(){if(u.value.trim()==="admin"&&p.value.trim()==="omar123"){localStorage.setItem("alsayed","1");loginBox.style.display="none";mainApp.style.display="block";load()}else alert("خطأ بالبيانات!")}
+function logout(){localStorage.removeItem("alsayed");location.reload()}
+function tab(id,btn){["t1","t2","t3"].forEach(t=>document.getElementById(t).style.display=(t===id?"block":"none"));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+async function load(){const r=await fetch(URL),d=await r.json();prices=d.prices.slice(1).map(x=>({name:String(x[0]).trim(),price:parseFloat(x[1])||0}));logs=d.logs.slice(1);ilist.innerHTML=prices.map(p=>`<option value="${p.name}">`).join("");priceBody.innerHTML=prices.map(p=>`<tr><td>${p.name}</td><td style="color:#f3d060">${p.price} $</td></tr>`).join("");logBody.innerHTML=[...logs].reverse().map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]} $</td><td style="color:#f3d060">${l[5]} $</td></tr>`).join("")}
+function getPrice(){const f=prices.find(p=>p.name===item.value.trim());price.value=f?f.price:"";calc()}
+function calc(){tot.value=((parseFloat(qty.value)||0)*(parseFloat(price.value)||0)).toFixed(2)}
+async function addLog(){if(!item.value.trim()||!work.value.trim())return alert("اكتب اسم القطعة والورشة!");b1.innerText="⏳ جاري الحفظ...";await fetch(URL,{method:"POST",body:JSON.stringify({action:"addLog",item:item.value.trim(),workshop:work.value.trim(),qty:qty.value,status:stat.value,unitPrice:price.value,total:tot.value})});item.value="";price.value="";tot.value="";b1.innerText="💾 حفظ في السجل";load()}
+async function addPrice(){if(!nItem.value.trim()||!nPrice.value)return alert("اكتب الاسم والسعر!");b2.innerText="⏳ جاري الحفظ...";await fetch(URL,{method:"POST",body:JSON.stringify({action:"addPrice",item:nItem.value.trim(),price:nPrice.value})});nItem.value="";nPrice.value="";b2.innerText="💾 حفظ السعر الجديد";load()}
+</script>
+</body>
+</html>
+
 https://script.google.com/macros/s/AKfycbx3etc8zWRWuvdNqeJ3JzCS7IIrmDhx1emCxzKThBYkyWNXXEIqtckLXMbfJ6ATWcwvPA/exec
 let prices=[],logs=[];
 window.onload=()=>{if(localStorage.getItem("alsayed")==="1"){loginBox.style.display="none";mainApp.style.display="block";load()}};
