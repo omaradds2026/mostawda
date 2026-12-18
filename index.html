@@ -1,165 +1,74 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مستودع عمر</title>
-  <style>
-    body { font-family: Tahoma, sans-serif; background: #f1f5f9; margin: 0; padding: 15px; color: #1e293b; }
-    .box { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    h2 { color: #1e3a8a; margin-top: 0; }
-    input, select { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
-    button { background: #16a34a; color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
-    .tabs button { background: #1e3a8a; }
-    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: right; }
-    th { background: #f8fafc; }
-    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 280px; margin: 10px auto; }
-    .calc-grid button { background: #334155; padding: 15px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السيد للتعهدات والديكور</title>
+<style>
+:root{--g:#d4af37;--gl:#f3d060;--b:#0a0a0a;--c:#141414;--br:rgba(212,175,55,.35)}
+*{box-sizing:border-box;font-family:Tahoma,sans-serif}
+body{margin:0;padding:15px;color:#fff;background:var(--b)}
+#loginBox,.box{max-width:900px;margin:20px auto;background:var(--c);padding:20px;border-radius:18px;border:1.5px solid var(--br)}
+#loginBox{max-width:380px;margin-top:40px;text-align:center;border-color:var(--g)}
+.logo{width:145px;height:145px;object-fit:contain;margin:0 auto 10px;display:block}
+h1,h2{color:var(--gl);margin:5px 0}.sub{color:#94a3b8;font-size:13px;margin-bottom:16px}
+input,select{width:100%;padding:11px;margin:5px 0 12px;border:1px solid var(--br);border-radius:8px;font-size:15px;background:#1f1f1f;color:#fff}
+input[readonly]{background:#262626;color:var(--gl);font-weight:bold}
+button{background:linear-gradient(135deg,#b8860b,#f3d060);color:#000;border:none;padding:12px;width:100%;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--br);padding-bottom:12px;margin-bottom:15px;flex-wrap:wrap;gap:10px}
+.brd{display:flex;align-items:center;gap:10px}.brd img{width:50px;height:50px;object-fit:contain;border:1px solid var(--g);border-radius:8px;background:#000}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{background:#1f1f1f;color:var(--gl);border:1px solid var(--br);padding:10px;font-size:14px}
+.tabs button.active{background:linear-gradient(135deg,#b8860b,#f3d060);color:#000;border:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label{font-size:13px;color:var(--gl);font-weight:bold}
+.wrap{overflow-x:auto;margin-top:15px}table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{border-bottom:1px solid #262626;padding:10px;text-align:right;font-size:14px}th{background:#1f1f1f;color:var(--gl)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:260px;margin:10px auto}.cg button{background:#262626;color:#fff;padding:14px}
+</style>
 </head>
 <body>
-
-<div id="loginBox" class="box" style="max-width:350px; text-align:center;">
-  <h2>🔒 مستودع عمر</h2>
-  <input type="text" id="u" placeholder="اسم المستخدم">
-  <input type="password" id="p" placeholder="كلمة السر">
-  <button onclick="login()" style="background:#1e3a8a;">دخول</button>
+<div id="loginBox">
+<img src="logo.png" class="logo" onerror="this.style.display='none'">
+<h2>السيد للتعهدات والديكور</h2><div class="sub">AL-SAYED INTERIOR • إدارة المستودع</div>
+<input type="text" id="u" placeholder="اسم المستخدم"><input type="password" id="p" placeholder="كلمة السر">
+<button onclick="login()">🔒 دخول النظام</button>
 </div>
-
-<div id="mainApp" class="box" style="display:none;">
-  <div class="tabs">
-    <button onclick="tab('t1')">📝 السجل</button>
-    <button onclick="tab('t2')">💰 الأسعار</button>
-    <button onclick="tab('t3')">🧮 آلة حاسبة</button>
-  </div>
-
-  <div id="t1">
-    <h2>تسجيل حركة جديدة</h2>
-    <label>اسم القطعة:</label>
-    <input list="ilist" id="item" oninput="getPrice()" placeholder="اكتب اسم القطعة...">
-    <datalist id="ilist"></datalist>
-
-    <label>الفردي ($):</label>
-    <input type="number" id="price" step="any" oninput="calc()">
-
-    <label>اسم الورشة:</label>
-    <input type="text" id="work" placeholder="اسم الورشة...">
-
-    <label>العدد:</label>
-    <input type="number" id="qty" value="1" step="any" oninput="calc()">
-
-    <label>الحالة:</label>
-    <select id="stat">
-      <option value="فاتورة">فاتورة</option>
-      <option value="مرتجع">مرتجع</option>
-    </select>
-
-    <label>الإجمالي ($):</label>
-    <input type="number" id="tot" readonly>
-
-    <button id="b1" onclick="addLog()">💾 حفظ في السجل</button>
-
-    <table>
-      <thead><tr><th>القطعة</th><th>الورشة</th><th>العدد</th><th>الحالة</th><th>الفردي</th><th>الإجمالي</th></tr></thead>
-      <tbody id="logBody"></tbody>
-    </table>
-  </div>
-
-  <div id="t2" style="display:none;">
-    <h2>إضافة سعر جديد</h2>
-    <input type="text" id="nItem" placeholder="اسم القطعة">
-    <input type="number" id="nPrice" step="any" placeholder="السعر ($)">
-    <button id="b2" onclick="addPrice()">💾 حفظ السعر</button>
-    <table>
-      <thead><tr><th>اسم القطعة</th><th>السعر ($)</th></tr></thead>
-      <tbody id="priceBody"></tbody>
-    </table>
-  </div>
-
-  <div id="t3" style="display:none; text-align:center;">
-    <h2>آلة حاسبة</h2>
-    <input type="text" id="disp" readonly style="max-width:280px; text-align:left; direction:ltr; font-size:22px;">
-    <div class="calc-grid">
-      <button onclick="cClear()" style="background:#dc2626;">C</button>
-      <button onclick="cAdd('/')">÷</button><button onclick="cAdd('*')">×</button><button onclick="cAdd('-')">-</button>
-      <button onclick="cAdd('7')">7</button><button onclick="cAdd('8')">8</button><button onclick="cAdd('9')">9</button><button onclick="cAdd('+')">+</button>
-      <button onclick="cAdd('4')">4</button><button onclick="cAdd('5')">5</button><button onclick="cAdd('6')">6</button><button onclick="cEq()" style="background:#16a34a;">=</button>
-      <button onclick="cAdd('1')">1</button><button onclick="cAdd('2')">2</button><button onclick="cAdd('3')">3</button><button onclick="cAdd('0')">0</button>
-    </div>
-  </div>
+<div id="mainApp" class="box" style="display:none">
+<div class="hdr"><div class="brd"><img src="logo.png" onerror="this.style.display='none'"><div><h1 style="font-size:18px">السيد للتعهدات والديكور</h1><span class="sub">AL-SAYED INTERIOR</span></div></div>
+<button onclick="logout()" style="width:auto;background:#7f1d1d;color:#fca5a5;padding:8px 14px;font-size:13px">خروج</button></div>
+<div class="tabs"><button class="active" onclick="tab('t1',this)">📝 السجل</button><button onclick="tab('t2',this)">💰 الأسعار</button><button onclick="tab('t3',this)">🧮 آلة حاسبة</button></div>
+<div id="t1"><div class="grid">
+<div><label>اسم القطعة:</label><input list="ilist" id="item" oninput="getPrice()" placeholder="اكتب اسم القطعة..."><datalist id="ilist"></datalist></div>
+<div><label>الفردي ($):</label><input type="number" id="price" step="any" oninput="calc()"></div>
+<div><label>اسم الورشة:</label><input type="text" id="work" placeholder="اسم الورشة..."></div>
+<div><label>العدد:</label><input type="number" id="qty" value="1" step="any" oninput="calc()"></div>
+<div><label>الحالة:</label><select id="stat"><option value="فاتورة">فاتورة</option><option value="مرتجع">مرتجع</option></select></div>
+<div><label>الإجمالي ($):</label><input type="number" id="tot" readonly></div>
+</div><button id="b1" onclick="addLog()" style="margin-top:8px">💾 حفظ في السجل</button>
+<div class="wrap"><table><thead><tr><th>القطعة</th><th>الورشة</th><th>العدد</th><th>الحالة</th><th>الفردي</th><th>الإجمالي</th></tr></thead><tbody id="logBody"></tbody></table></div></div>
+<div id="t2" style="display:none"><div class="grid">
+<div><label>اسم القطعة:</label><input type="text" id="nItem" placeholder="اسم القطعة..."></div>
+<div><label>السعر ($):</label><input type="number" id="nPrice" step="any" placeholder="0.00"></div>
+</div><button id="b2" onclick="addPrice()">💾 حفظ السعر الجديد</button>
+<div class="wrap"><table><thead><tr><th>اسم القطعة</th><th>السعر ($)</th></tr></thead><tbody id="priceBody"></tbody></table></div></div>
+<div id="t3" style="display:none;text-align:center">
+<input type="text" id="disp" readonly style="max-width:260px;text-align:left;direction:ltr;font-size:22px;background:#000;color:var(--gl)">
+<div class="cg"><button onclick="disp.value=''" style="background:#7f1d1d">C</button><button onclick="disp.value+='/'">÷</button><button onclick="disp.value+='*'">×</button><button onclick="disp.value+='-'">-</button>
+<button onclick="disp.value+='7'">7</button><button onclick="disp.value+='8'">8</button><button onclick="disp.value+='9'">9</button><button onclick="disp.value+='+'">+</button>
+<button onclick="disp.value+='4'">4</button><button onclick="disp.value+='5'">5</button><button onclick="disp.value+='6'">6</button><button onclick="try{disp.value=eval(disp.value)}catch{disp.value='خطأ'}" style="background:var(--g);color:#000">=</button>
+<button onclick="disp.value+='1'">1</button><button onclick="disp.value+='2'">2</button><button onclick="disp.value+='3'">3</button><button onclick="disp.value+='0'">0</button></div></div>
 </div>
-
 <script>
-const URL = "https://script.google.com/macros/s/AKfycbx3etc8zWRWuvdNqeJ3JzCS7IIrmDhx1emCxzKThBYkyWNXXEIqtckLXMbfJ6ATWcwvPA/exec";
-let prices = [], logs = [];
-
-function login() {
-  if(document.getElementById("u").value === "admin" && document.getElementById("p").value === "omar123") {
-    document.getElementById("loginBox").style.display = "none";
-    document.getElementById("mainApp").style.display = "block";
-    load();
-  } else { alert("خطأ بالاسم أو كلمة السر"); }
-}
-
-function tab(id) {
-  ["t1","t2","t3"].forEach(t => document.getElementById(t).style.display = (t === id ? "block" : "none"));
-}
-
-async function load() {
-  const r = await fetch(URL);
-  const d = await r.json();
-  prices = d.prices.slice(1).map(x => ({ name: String(x[0]).trim(), price: parseFloat(x[1]) || 0 }));
-  logs = d.logs.slice(1);
-  
-  document.getElementById("ilist").innerHTML = prices.map(p => `<option value="${p.name}">`).join("");
-  document.getElementById("priceBody").innerHTML = prices.map(p => `<tr><td>${p.name}</td><td>${p.price} $</td></tr>`).join("");
-  document.getElementById("logBody").innerHTML = [...logs].reverse().map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]}</td><td>${l[5]}</td></tr>`).join("");
-}
-
-function getPrice() {
-  const v = document.getElementById("item").value.trim();
-  const f = prices.find(p => p.name === v);
-  document.getElementById("price").value = f ? f.price : "";
-  calc();
-}
-
-function calc() {
-  const q = parseFloat(document.getElementById("qty").value) || 0;
-  const p = parseFloat(document.getElementById("price").value) || 0;
-  document.getElementById("tot").value = (q * p).toFixed(2);
-}
-
-async function addLog() {
-  const item = document.getElementById("item").value.trim();
-  const workshop = document.getElementById("work").value.trim();
-  const qty = document.getElementById("qty").value;
-  const status = document.getElementById("stat").value;
-  const unitPrice = document.getElementById("price").value;
-  const total = document.getElementById("tot").value;
-  if(!item || !workshop) return alert("اكتب اسم القطعة والورشة!");
-  document.getElementById("b1").innerText = "جاري الحفظ...";
-  await fetch(URL, { method: "POST", body: JSON.stringify({ action: "addLog", item, workshop, qty, status, unitPrice, total }) });
-  document.getElementById("item").value = ""; document.getElementById("price").value = ""; document.getElementById("tot").value = "";
-  document.getElementById("b1").innerText = "💾 حفظ في السجل";
-  load();
-}
-
-async function addPrice() {
-  const item = document.getElementById("nItem").value.trim();
-  const price = document.getElementById("nPrice").value;
-  if(!item || !price) return alert("اكتب الاسم والسعر!");
-  document.getElementById("b2").innerText = "جاري الحفظ...";
-  await fetch(URL, { method: "POST", body: JSON.stringify({ action: "addPrice", item, price }) });
-  document.getElementById("nItem").value = ""; document.getElementById("nPrice").value = "";
-  document.getElementById("b2").innerText = "💾 حفظ السعر";
-  load();
-}
-
-function cAdd(v) { document.getElementById("disp").value += v; }
-function cClear() { document.getElementById("disp").value = ""; }
-function cEq() { try { document.getElementById("disp").value = eval(document.getElementById("disp").value); } catch { document.getElementById("disp").value = "خطأ"; } }
+const URL="https://google.com";
+let prices=[],logs=[];
+window.onload=()=>{if(localStorage.getItem("alsayed")==="1"){loginBox.style.display="none";mainApp.style.display="block";load()}};
+function login(){if(u.value.trim()==="admin"&&p.value.trim()==="omar123"){localStorage.setItem("alsayed","1");loginBox.style.display="none";mainApp.style.display="block";load()}else alert("خطأ بالبيانات!")}
+function logout(){localStorage.removeItem("alsayed");location.reload()}
+function tab(id,btn){["t1","t2","t3"].forEach(t=>document.getElementById(t).style.display=(t===id?"block":"none"));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+async function load(){const r=await fetch(URL),d=await r.json();prices=d.prices.slice(1).map(x=>({name:String(x[0]).trim(),price:parseFloat(x[1])||0}));logs=d.logs.slice(1);ilist.innerHTML=prices.map(p=>`<option value="${p.name}">`).join("");priceBody.innerHTML=prices.map(p=>`<tr><td>${p.name}</td><td style="color:#f3d060">${p.price} $</td></tr>`).join("");logBody.innerHTML=[...logs].reverse().map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]} $</td><td style="color:#f3d060">${l[5]} $</td></tr>`).join("")}
+function getPrice(){const f=prices.find(p=>p.name===item.value.trim());price.value=f?f.price:"";calc()}
+function calc(){tot.value=((parseFloat(qty.value)||0)*(parseFloat(price.value)||0)).toFixed(2)}
+async function addLog(){if(!item.value.trim()||!work.value.trim())return alert("اكتب اسم القطعة والورشة!");b1.innerText="⏳ جاري الحفظ...";await fetch(URL,{method:"POST",body:JSON.stringify({action:"addLog",item:item.value.trim(),workshop:work.value.trim(),qty:qty.value,status:stat.value,unitPrice:price.value,total:tot.value})});item.value="";price.value="";tot.value="";b1.innerText="💾 حفظ في السجل";load()}
+async function addPrice(){if(!nItem.value.trim()||!nPrice.value)return alert("اكتب الاسم والسعر!");b2.innerText="⏳ جاري الحفظ...";await fetch(URL,{method:"POST",body:JSON.stringify({action:"addPrice",item:nItem.value.trim(),price:nPrice.value})});nItem.value="";nPrice.value="";b2.innerText="💾 حفظ السعر الجديد";load()}
 </script>
 </body>
 </html>
