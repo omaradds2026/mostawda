@@ -7,22 +7,23 @@
 :root{--g:#d4af37;--gl:#f3d060;--b:#0a0a0a;--c:#141414;--br:rgba(212,175,55,.35)}
 *{box-sizing:border-box;font-family:Tahoma,sans-serif}
 body{margin:0;padding:15px;color:#fff;background:var(--b)}
-#loginBox,.box{max-width:900px;margin:20px auto;background:var(--c);padding:20px;border-radius:18px;border:1.5px solid var(--br)}
+#loginBox,.box{max-width:950px;margin:20px auto;background:var(--c);padding:20px;border-radius:18px;border:1.5px solid var(--br)}
 #loginBox{max-width:380px;margin-top:40px;text-align:center;border-color:var(--g)}
-.logo{width:145px;height:145px;object-fit:contain;margin:0 auto 10px;display:block}
+.logo{width:140px;height:140px;object-fit:contain;margin:0 auto 10px;display:block}
 h1,h2{color:var(--gl);margin:5px 0}.sub{color:#94a3b8;font-size:13px;margin-bottom:16px}
 input,select{width:100%;padding:11px;margin:5px 0 12px;border:1px solid var(--br);border-radius:8px;font-size:15px;background:#1f1f1f;color:#fff}
 input[readonly]{background:#262626;color:var(--gl);font-weight:bold}
-button{background:linear-gradient(135deg,#b8860b,#f3d060);color:#000;border:none;padding:12px;width:100%;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+button{background:linear-gradient(135deg,#b8860b,#f3d060);color:#000;border:none;padding:12px;width:100%;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
 .hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--br);padding-bottom:12px;margin-bottom:15px;flex-wrap:wrap;gap:10px}
 .brd{display:flex;align-items:center;gap:10px}.brd img{width:50px;height:50px;object-fit:contain;border:1px solid var(--g);border-radius:8px;background:#000}
-.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{background:#1f1f1f;color:var(--gl);border:1px solid var(--br);padding:10px;font-size:14px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.tabs button{flex:1;min-width:100px;background:#1f1f1f;color:var(--gl);border:1px solid var(--br);padding:10px;font-size:13px}
 .tabs button.active{background:linear-gradient(135deg,#b8860b,#f3d060);color:#000;border:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 label{font-size:13px;color:var(--gl);font-weight:bold}
-.wrap{overflow-x:auto;margin-top:15px}table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{border-bottom:1px solid #262626;padding:10px;text-align:right;font-size:14px}th{background:#1f1f1f;color:var(--gl)}
+.wrap{overflow-x:auto;margin-top:15px}table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{border-bottom:1px solid #262626;padding:10px;text-align:right;font-size:13px}th{background:#1f1f1f;color:var(--gl)}
 .cg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:260px;margin:10px auto}.cg button{background:#262626;color:#fff;padding:14px}
+.ret-btn{background:#16a34a;color:#fff;padding:6px 10px;font-size:12px;width:auto}
 </style>
 </head>
 <body>
@@ -35,22 +36,41 @@ th,td{border-bottom:1px solid #262626;padding:10px;text-align:right;font-size:14
 <div id="mainApp" class="box" style="display:none">
 <div class="hdr"><div class="brd"><img src="logo.png" onerror="this.style.display='none'"><div><h1 style="font-size:18px">السيد للتعهدات والديكور</h1><span class="sub">AL-SAYED INTERIOR</span></div></div>
 <button onclick="logout()" style="width:auto;background:#7f1d1d;color:#fca5a5;padding:8px 14px;font-size:13px">خروج</button></div>
-<div class="tabs"><button class="active" onclick="tab('t1',this)">📝 السجل</button><button onclick="tab('t2',this)">💰 الأسعار</button><button onclick="tab('t3',this)">🧮 آلة حاسبة</button></div>
+<div class="tabs">
+<button class="active" onclick="tab('t1',this)">📝 السجل</button>
+<button onclick="tab('t2',this)">📖 الدفتر اليومي</button>
+<button onclick="tab('t3',this)">🛠️ عهدة العدة</button>
+<button onclick="tab('t4',this)">💰 الأسعار</button>
+<button onclick="tab('t5',this)">🧮 آلة حاسبة</button>
+</div>
 <div id="t1"><div class="grid">
 <div><label>اسم القطعة:</label><input list="ilist" id="item" oninput="getPrice()" placeholder="اكتب اسم القطعة..."><datalist id="ilist"></datalist></div>
 <div><label>الفردي ($):</label><input type="number" id="price" step="any" oninput="calc()"></div>
 <div><label>اسم الورشة:</label><input type="text" id="work" placeholder="اسم الورشة..."></div>
 <div><label>العدد:</label><input type="number" id="qty" value="1" step="any" oninput="calc()"></div>
 <div><label>الحالة:</label><select id="stat"><option value="فاتورة">فاتورة</option><option value="مرتجع">مرتجع</option></select></div>
+<div><label>التاريخ:</label><input type="date" id="logDate"></div>
 <div><label>الإجمالي ($):</label><input type="number" id="tot" readonly></div>
 </div><button id="b1" onclick="addLog()" style="margin-top:8px">💾 حفظ في السجل</button>
-<div class="wrap"><table><thead><tr><th>القطعة</th><th>الورشة</th><th>العدد</th><th>الحالة</th><th>الفردي</th><th>الإجمالي</th></tr></thead><tbody id="logBody"></tbody></table></div></div>
-<div id="t2" style="display:none"><div class="grid">
+<div class="wrap"><table><thead><tr><th>القطعة</th><th>الورشة</th><th>العدد</th><th>الحالة</th><th>الفردي</th><th>الإجمالي</th><th>التاريخ</th></tr></thead><tbody id="logBody"></tbody></table></div></div>
+<div id="t2" style="display:none">
+<label>اختر التاريخ لعرض صفحة هذا اليوم:</label>
+<input type="date" id="bookDate" onchange="renderBook()">
+<div class="wrap"><table><thead><tr><th>القطعة</th><th>الورشة</th><th>العدد</th><th>الحالة</th><th>الفردي</th><th>الإجمالي</th></tr></thead><tbody id="bookBody"></tbody></table></div></div>
+<div id="t3" style="display:none"><div class="grid">
+<div><label>اسم العدة:</label><input type="text" id="tName" placeholder="صاروخ، هيلتي..."></div>
+<div><label>العدد:</label><input type="number" id="tQty" value="1"></div>
+<div><label>المعلم المستلم:</label><input type="text" id="tPerson" placeholder="اسم المعلم..."></div>
+<div><label>الورشة:</label><input type="text" id="tWork" placeholder="اسم الورشة..."></div>
+<div><label>التاريخ:</label><input type="date" id="tDate"></div>
+</div><button id="b3" onclick="addTool()">🛠️ تسجيل خروج عدة</button>
+<div class="wrap"><table><thead><tr><th>العدة</th><th>العدد</th><th>المستلم</th><th>الورشة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="toolsBody"></tbody></table></div></div>
+<div id="t4" style="display:none"><div class="grid">
 <div><label>اسم القطعة:</label><input type="text" id="nItem" placeholder="اسم القطعة..."></div>
-<div><label>السعر ($):</label><input type="number" id="nPrice" step="any" placeholder="0.00"></div>
+<div><label>السعر ($):</label><input type="number" id="nPrice" step="any" placeholder="0"></div>
 </div><button id="b2" onclick="addPrice()">💾 حفظ السعر الجديد</button>
 <div class="wrap"><table><thead><tr><th>اسم القطعة</th><th>السعر ($)</th></tr></thead><tbody id="priceBody"></tbody></table></div></div>
-<div id="t3" style="display:none;text-align:center">
+<div id="t5" style="display:none;text-align:center">
 <input type="text" id="disp" readonly style="max-width:260px;text-align:left;direction:ltr;font-size:22px;background:#000;color:var(--gl)">
 <div class="cg"><button onclick="disp.value=''" style="background:#7f1d1d">C</button><button onclick="disp.value+='/'">÷</button><button onclick="disp.value+='*'">×</button><button onclick="disp.value+='-'">-</button>
 <button onclick="disp.value+='7'">7</button><button onclick="disp.value+='8'">8</button><button onclick="disp.value+='9'">9</button><button onclick="disp.value+='+'">+</button>
@@ -58,32 +78,111 @@ th,td{border-bottom:1px solid #262626;padding:10px;text-align:right;font-size:14
 <button onclick="disp.value+='1'">1</button><button onclick="disp.value+='2'">2</button><button onclick="disp.value+='3'">3</button><button onclick="disp.value+='0'">0</button></div></div>
 </div>
 <script>
-const URL="https://script.google.com/macros/s/AKfycbx3etc8zWRWuvdNqeJ3JzCS7IIrmDhx1emCxzKThBYkyWNXXEIqtckLXMbfJ6ATWcwvPA/exec";
-let prices=[],logs=[];
-window.onload=()=>{if(localStorage.getItem("alsayed")==="1"){loginBox.style.display="none";mainApp.style.display="block";load()}};
-function login(){if(u.value.trim()==="admin"&&p.value.trim()==="omar123"){localStorage.setItem("alsayed","1");loginBox.style.display="none";mainApp.style.display="block";load()}else alert("خطأ بالبيانات!")}
-function logout(){localStorage.removeItem("alsayed");location.reload()}
-function tab(id,btn){["t1","t2","t3"].forEach(t=>document.getElementById(t).style.display=(t===id?"block":"none"));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
-async function load(){const r=await fetch(URL),d=await r.json();prices=d.prices.slice(1).map(x=>({name:String(x[0]).trim(),price:parseFloat(x[1])||0}));logs=d.logs.slice(1);ilist.innerHTML=prices.map(p=>`<option value="${p.name}">`).join("");priceBody.innerHTML=prices.map(p=>`<tr><td>${p.name}</td><td style="color:#f3d060">${p.price} $</td></tr>`).join("");logBody.innerHTML=[...logs].reverse().map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]} $</td><td style="color:#f3d060">${l[5]} $</td></tr>`).join("")}
-function getPrice(){const f=prices.find(p=>p.name===item.value.trim());price.value=f?f.price:"";calc()}
-function calc(){tot.value=((parseFloat(qty.value)||0)*(parseFloat(price.value)||0)).toFixed(2)}
-async function addLog(){if(!item.value.trim()||!work.value.trim())return alert("اكتب اسم القطعة والورشة!");b1.innerText="⏳ جاري الحفظ...";await fetch(URL,{method:"POST",body:JSON.stringify({action:"addLog",item:item.value.trim(),workshop:work.value.trim(),qty:qty.value,status:stat.value,unitPrice:price.value,total:tot.value})});item.value="";price.value="";tot.value="";b1.innerText="💾 حفظ في السجل";load()}
-async function addPrice(){if(!nItem.value.trim()||!nPrice.value)return alert("اكتب الاسم والسعر!");b2.innerText="⏳ جاري الحفظ...";await fetch(URL,{method:"POST",body:JSON.stringify({action:"addPrice",item:nItem.value.trim(),price:nPrice.value})});nItem.value="";nPrice.value="";b2.innerText="💾 حفظ السعر الجديد";load()}
-</script>
-</body>
-</html>
+const URL = "https://script.google.com/macros/s/AKfycbybZKjAueAfIMCZNBcu4WzkpthBc5M22Hhs1HUm7l7kK3-QIqWVkhg_gSAoc2ZyRwOa6w/exec";
+let prices = [], logs = [], tools = [];
+const today = new Date().toISOString().split('T')[0];
 
-https://script.google.com/macros/s/AKfycbx3etc8zWRWuvdNqeJ3JzCS7IIrmDhx1emCxzKThBYkyWNXXEIqtckLXMbfJ6ATWcwvPA/exec
-let prices=[],logs=[];
-window.onload=()=>{if(localStorage.getItem("alsayed")==="1"){loginBox.style.display="none";mainApp.style.display="block";load()}};
-function login(){if(u.value.trim()==="admin"&&p.value.trim()==="omar123"){localStorage.setItem("alsayed","1");loginBox.style.display="none";mainApp.style.display="block";load()}else alert("خطأ بالبيانات!")}
-function logout(){localStorage.removeItem("alsayed");location.reload()}
-function tab(id,btn){["t1","t2","t3"].forEach(t=>document.getElementById(t).style.display=(t===id?"block":"none"));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
-async function load(){const r=await fetch(URL),d=await r.json();prices=d.prices.slice(1).map(x=>({name:String(x[0]).trim(),price:parseFloat(x[1])||0}));logs=d.logs.slice(1);ilist.innerHTML=prices.map(p=>`<option value="${p.name}">`).join("");priceBody.innerHTML=prices.map(p=>`<tr><td>${p.name}</td><td style="color:#f3d060">${p.price} $</td></tr>`).join("");logBody.innerHTML=[...logs].reverse().map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]} $</td><td style="color:#f3d060">${l[5]} $</td></tr>`).join("")}
-function getPrice(){const f=prices.find(p=>p.name===item.value.trim());price.value=f?f.price:"";calc()}
-function calc(){tot.value=((parseFloat(qty.value)||0)*(parseFloat(price.value)||0)).toFixed(2)}
-async function addLog(){if(!item.value.trim()||!work.value.trim())return alert("اكتب اسم القطعة والورشة!");b1.innerText="⏳ جاري الحفظ...";await fetch(URL,{method:"POST",body:JSON.stringify({action:"addLog",item:item.value.trim(),workshop:work.value.trim(),qty:qty.value,status:stat.value,unitPrice:price.value,total:tot.value})});item.value="";price.value="";tot.value="";b1.innerText="💾 حفظ في السجل";load()}
-async function addPrice(){if(!nItem.value.trim()||!nPrice.value)return alert("اكتب الاسم والسعر!");b2.innerText="⏳ جاري الحفظ...";await fetch(URL,{method:"POST",body:JSON.stringify({action:"addPrice",item:nItem.value.trim(),price:nPrice.value})});nItem.value="";nPrice.value="";b2.innerText="💾 حفظ السعر الجديد";load()}
+window.onload = () => {
+  logDate.value = today; bookDate.value = today; tDate.value = today;
+  if (localStorage.getItem("alsayed") === "1") {
+    loginBox.style.display = "none"; mainApp.style.display = "block"; load();
+  }
+};
+function login() {
+  if (u.value.trim() === "admin" && p.value.trim() === "omar123") {
+    localStorage.setItem("alsayed", "1");
+    loginBox.style.display = "none";
+    mainApp.style.display = "block";
+    load();
+  } else {
+    alert("خطأ بالبيانات!");
+  }
+}
+
+function logout() {
+  localStorage.removeItem("alsayed");
+  location.reload();
+}
+
+function tab(id, btn) {
+  ["t1", "t2", "t3", "t4", "t5"].forEach(t => {
+    document.getElementById(t).style.display = (t === id ? "block" : "none");
+  });
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+async function load() {
+  const r = await fetch(URL);
+  const d = await r.json();
+  prices = d.prices.slice(1).map(x => ({ name: String(x[0]).trim(), price: parseFloat(x[1]) || 0 }));
+  logs = d.logs.slice(1);
+  tools = d.tools ? d.tools.slice(1) : [];
+
+  ilist.innerHTML = prices.map(p => `<option value="${p.name}">`).join("");
+  priceBody.innerHTML = prices.map(p => `<tr><td>${p.name}</td><td style="color:#f3d060">${p.price} $</td></tr>`).join("");
+  logBody.innerHTML = [...logs].reverse().map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]} $</td><td style="color:#f3d060">${l[5]} $</td><td>${l[6] || ""}</td></tr>`).join("");
+  renderBook();
+  renderTools();
+}
+
+function renderBook() {
+  const sel = bookDate.value;
+  const f = logs.filter(l => String(l[6]).startsWith(sel));
+  bookBody.innerHTML = f.length ? f.map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]} $</td><td style="color:#f3d060">${l[5]} $</td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:#94a3b8">لا توجد حركات مسجلة في هذا التاريخ</td></tr>`;
+}
+
+function renderTools() {
+  toolsBody.innerHTML = tools.map((t, i) => `<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td><td>${t[5] === "خارج المستودع" ? `<button class="ret-btn" onclick="retTool(${i + 2})">↩️ إرجاع للمستودع</button>` : t[5]}</td></tr>`).reverse().join("");
+}
+
+function getPrice() {
+  const f = prices.find(p => p.name === item.value.trim());
+  price.value = f ? f.price : "";
+  calc();
+}
+
+function calc() {
+  const res = (parseFloat(qty.value) || 0) * (parseFloat(price.value) || 0);
+  tot.value = Number(res.toFixed(2));
+}
+
+async function addLog() {
+  if (!item.value.trim() || !work.value.trim()) return alert("اكتب اسم القطعة والورشة!");
+  b1.innerText = "⏳ جاري الحفظ...";
+  await fetch(URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "addLog", item: item.value.trim(), workshop: work.value.trim(), qty: qty.value, status: stat.value, unitPrice: price.value, total: tot.value, date: logDate.value })
+  });
+  item.value = ""; price.value = ""; tot.value = "";
+  b1.innerText = "💾 حفظ في السجل";
+  load();
+}
+
+async function addTool() {
+  if (!tName.value.trim() || !tPerson.value.trim()) return alert("اكتب اسم العدة والمستلم!");
+  b3.innerText = "⏳ جاري الحفظ...";
+  await fetch(URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "addTool", toolName: tName.value.trim(), qty: tQty.value, person: tPerson.value.trim(), workshop: tWork.value.trim(), date: tDate.value })
+  });
+  tName.value = ""; tPerson.value = ""; tWork.value = "";
+  b3.innerText = "🛠️ تسجيل خروج عدة";
+  load();
+}
+
+async function retTool(rowIndex) {
+  await fetch(URL, { method: "POST", body: JSON.stringify({ action: "returnTool", rowIndex }) });
+  load();
+}
+
+async function addPrice() {
+  if (!nItem.value.trim() || !nPrice.value) return alert("اكتب الاسم والسعر!");
+  b2.innerText = "⏳ جاري الحفظ...";
+  await fetch(URL, { method: "POST", body: JSON.stringify({ action: "addPrice", item: nItem.value.trim(), price: nPrice.value }) });
+  nItem.value = ""; nPrice.value = "";
+  b2.innerText = "💾 حفظ السعر الجديد";
+  load();
+}
 </script>
 </body>
 </html>
