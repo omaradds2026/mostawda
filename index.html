@@ -37,7 +37,7 @@ th,td{border-bottom:1px solid #262626;padding:9px;text-align:right;font-size:13p
 <div style="margin:15px 0;padding:12px;border:1px solid var(--br);border-radius:12px">
 <div style="color:var(--gl);font-size:14px;font-weight:bold;margin-bottom:8px">🏢 بوابة الزبائن والعملاء</div>
 <div id="g_id_onload" data-client_id="473660162572-95c4bl7jes12097pcc3o8lpoeka6kmuf.apps.googleusercontent.com" data-callback="onGoogleLogin" data-auto_prompt="false"></div>
-<button onclick="custLogin()" style="background:#fff;color:#000;margin-top:6px">G تسجيل الدخول بحساب Google</button>
+<button onclick="const e=prompt('أدخل حسابك في Google (Gmail):');if(e&&e.includes('@')){cWelcome.innerText='أهلاً بك، '+e.split('@')[0];gateBox.style.display='none';custApp.style.display='block'}" style="background:#fff;color:#000;margin-top:6px">G تسجيل الدخول بحساب Google</button>
 </div>
 <div style="padding:12px;border:1px solid var(--br);border-radius:12px">
 <div style="color:var(--gl);font-size:14px;font-weight:bold;margin-bottom:8px">🛠️ بوابة العاملين والإدارة</div>
@@ -137,7 +137,7 @@ async function loginWorker() {
     alert(res.msg);
   }
 }
-function custLogin() { const em = prompt("أدخل بريدك الإلكتروني في Google (Gmail) للمتابعة:"); if (em && em.includes("@")) { cWelcome.innerText = "أهلاً بك، " + em.split("@")[0]; gateBox.style.display = "none"; custApp.style.display = "block"; } else if (em) { alert("يرجى إدخال حساب Gmail صحيح!"); } }
+
 function custLogin() { const em = prompt("أدخل بريدك الإلكتروني في Google (Gmail) للمتابعة:"); if (em && em.includes("@")) { cW
   location.reload();
 }
