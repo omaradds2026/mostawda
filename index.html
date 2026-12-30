@@ -1,195 +1,298 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>السيد للتعهدات والديكور</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0a0a">
-<script src="https://google.com" async defer></script>
 <style>
-:root{--g:#d4af37;--gl:#f3d060;--b:#0a0a0a;--c:#141414;--br:rgba(212,175,55,.35)}
-*{box-sizing:border-box;font-family:Tahoma,sans-serif}
-body{margin:0;padding:15px;color:#fff;background:var(--b)}
-#gateBox,#custApp,#workApp{max-width:980px;margin:15px auto;background:var(--c);padding:20px;border-radius:18px;border:1.5px solid var(--br)}
-#gateBox{max-width:420px;margin-top:30px;text-align:center;border-color:var(--g)}
-.logo{width:130px;height:130px;object-fit:contain;margin:0 auto 10px;display:block}
-h1,h2,h3{color:var(--gl);margin:6px 0}.sub{color:#94a3b8;font-size:13px;margin-bottom:15px}
-input,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--br);border-radius:8px;font-size:14px;background:#1f1f1f;color:#fff}
-input[readonly]{background:#262626;color:var(--gl);font-weight:bold}
-button{background:linear-gradient(135deg,#b8860b,#f3d060);color:#000;border:none;padding:11px;width:100%;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer}
-.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--br);padding-bottom:12px;margin-bottom:15px;flex-wrap:wrap;gap:10px}
-.brd{display:flex;align-items:center;gap:10px}.brd img{width:48px;height:48px;object-fit:contain;border:1px solid var(--g);border-radius:8px;background:#000}
-.tabs{display:flex;gap:6px;margin-bottom:15px;flex-wrap:wrap}.tabs button{flex:1;min-width:95px;background:#1f1f1f;color:var(--gl);border:1px solid var(--br);padding:9px;font-size:13px}
-.tabs button.active{background:linear-gradient(135deg,#b8860b,#f3d060);color:#000;border:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-label{font-size:12px;color:var(--gl);font-weight:bold}
-.wrap{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{border-bottom:1px solid #262626;padding:9px;text-align:right;font-size:13px}th{background:#1f1f1f;color:var(--gl)}
-.abtn{width:auto;padding:5px 8px;font-size:12px;margin-left:4px}.ebtn{background:#2563eb;color:#fff}.dbtn{background:#dc2626;color:#fff}.rbtn{background:#16a34a;color:#fff}
-.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:250px;margin:10px auto}.cg button{background:#262626;color:#fff;padding:13px}
-.card{background:#1c1c1c;padding:15px;border-radius:12px;border:1px solid var(--br);margin-bottom:12px}
-</style>
-</head>
-<body>
-<div id="gateBox">
-<img src="logo.png" class="logo" onerror="this.style.display='none'">
-<h2>السيد للتعهدات والديكور</h2><div class="sub">AL-SAYED INTERIOR</div>
-<div style="margin:15px 0;padding:12px;border:1px solid var(--br);border-radius:12px">
-<div style="color:var(--gl);font-size:14px;font-weight:bold;margin-bottom:8px">🏢 بوابة الزبائن والعملاء</div>
-<div id="g_id_onload" data-client_id="473660162572-95c4bl7jes12097pcc3o8lpoeka6kmuf.apps.googleusercontent.com" data-callback="onGoogleLogin" data-auto_prompt="false"></div>
-<button onclick="const e=prompt('أدخل حسابك في Google (Gmail):');if(e&&e.includes('@')){cWelcome.innerText='أهلاً بك، '+e.split('@')[0];gateBox.style.display='none';custApp.style.display='block'}" style="background:#fff;color:#000;margin-top:6px">G تسجيل الدخول بحساب Google</button>
-</div>
-<div style="padding:12px;border:1px solid var(--br);border-radius:12px">
-<div style="color:var(--gl);font-size:14px;font-weight:bold;margin-bottom:8px">🛠️ بوابة العاملين والإدارة</div>
-<input type="text" id="wCode" placeholder="أدخل كود التفعيل الخاص بك..." style="text-align:center">
-<button id="wBtn" onclick="loginWorker()">🔒 دخول النظام</button>
-</div>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#0a0a0a;color:#f8fafc}
+.box{max-width:960px;margin:16px auto;padding:18px;background:#141414;border:1px solid #d4af3744;border-radius:14px}
+h2,h3{color:#f3d060;margin:0 0 12px;text-align:center}.logo{width:76px;height:76px;border-radius:50%;display:block;margin:0 auto 10px;border:2px solid #d4af37;object-fit:cover}
+input,select,button{width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#1f1f1f;color:#fff;font-size:15px}
+button{background:linear-gradient(135deg,#d4af37,#aa821c);color:#000;font-weight:bold;border:none;cursor:pointer}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}.tabs button{flex:1;min-width:95px;background:#1f1f1f;color:#d4af37;border:1px solid #d4af3744;padding:9px;font-size:13px}
+.tabs button.active{background:#d4af37;color:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.row-grid{display:grid;grid-template-columns:2fr 1.5fr 0.8fr 1.1fr 1fr 1fr 36px;gap:5px;align-items:center;margin-bottom:6px;background:#1a1a1a;padding:6px;border-radius:8px;border:1px solid #2b2b2b}
+.row-grid input,.row-grid select{margin:0;padding:8px;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th,td{padding:8px;border-bottom:1px solid #2a2a2a;text-align:right}th{color:#f3d060;background:#1a1a1a}
+.abtn{padding:4px 8px;font-size:12px;width:auto;margin:0 2px;border-radius:6px}.ebtn{background:#0284c7;color:#fff}.dbtn{background:#dc2626;color:#fff}.rbtn{background:#16a34a;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}.card{background:#1b1b1b;border:1px solid #d4af3744;padding:12px;border-radius:10px;text-align:center}
+@media(max-width:650px){.row-grid{grid-template-columns:1fr 1fr;gap:6px}}
+</style></head><body>
+
+<div id="gateBox" class="box" style="max-width:420px;margin-top:45px">
+  <img src="logo.png" class="logo" onerror="this.style.display='none'">
+  <h2>السيد للتعهدات والديكور</h2>
+  <div style="background:#1c1c1c;padding:14px;border-radius:10px;margin-bottom:14px;border:1px solid #d4af3733">
+    <h3 style="font-size:16px">🔐 بوابة مستودع أبو يزن والعاملين</h3>
+    <input id="wCode" placeholder="أدخل كود التفعيل الشخصي">
+    <button id="wBtn" onclick="loginWorker()">🔒 دخول النظام</button>
+  </div>
+  <div style="background:#1c1c1c;padding:14px;border-radius:10px;border:1px solid #333">
+    <h3 style="font-size:16px;color:#e2e8f0">🏛️ بوابة الزبائن</h3>
+    <button onclick="const e=prompt('أدخل حسابك في Google (Gmail):');if(e&&e.includes('@')){cWelcome.innerText='أهلاً بك، '+e.split('@')[0];gateBox.style.display='none';custApp.style.display='block'}" style="background:#fff;color:#000;margin-top:6px">G تسجيل الدخول بحساب Google</button>
+  </div>
 </div>
 
-<div id="custApp" style="display:none">
-<div class="hdr"><div class="brd"><img src="logo.png" onerror="this.style.display='none'"><div><h1 style="font-size:17px">السيد للتعهدات والديكور</h1><span class="sub" id="cWelcome">أهلاً بك</span></div></div>
-<button onclick="lockAll()" style="width:auto;background:#7f1d1d;color:#fca5a5;padding:8px 14px;font-size:13px">🔒 خروج وقفل</button></div>
-<div class="card"><h3>✨ من نحن</h3><p style="color:#cbd5e1;font-size:14px;line-height:1.7">شركة <b>السيد للتعهدات والديكور (AL-SAYED INTERIOR)</b> متخصصون في تنفيذ كافة أعمال الإكساء الداخلي، الديكورات الحديثة، الجبسن بورد، والتعهدات الهندسية بأعلى معايير الجودة والدقة.</p></div>
-<div class="card"><h3>🏗️ خدماتنا وأعمالنا</h3><p style="color:#cbd5e1;font-size:14px;line-height:1.7">• تصميم وتنفيذ الديكورات الداخلية والخارجية.<br>• أعمال الكهرباء والصحية والدهان والرخام.<br>• إشراف هندسي متكامل وتسليم على المفتاح.</p></div>
-<div class="card"><h3>📞 تواصل معنا</h3><p style="color:#f3d060;font-size:14px">يسعدنا تواصلكم لطلب المعاينة والاستشارات الهندسية في دمشق وريفها.</p></div>
+<div id="custApp" class="box" style="display:none">
+  <button onclick="lockAll()" style="background:#333;color:#fff;width:auto;float:left;padding:6px 12px">🚪 خروج وقفل</button>
+  <img src="logo.png" class="logo" onerror="this.style.display='none'">
+  <h2>السيد للتعهدات والديكور</h2><p id="cWelcome" style="text-align:center;color:#f3d060"></p>
+  <div style="background:#1c1c1c;padding:14px;border-radius:10px;line-height:1.8">
+    <p>✨ نرحب بكم في شركة <b>السيد للتعهدات والديكور</b> — تنفيذ كافة أعمال الديكور، الإكساء، والتعهدات الهندسية بأعلى معايير الجودة والإتقان.</p>
+    <p>📞 للتواصل وطلب المقايسات: يرجى التواصل مع إدارة الشركة مباشرة.</p>
+  </div>
 </div>
+<div id="workApp" class="box" style="display:none">
+  <button onclick="lockAll()" style="background:#333;color:#fff;width:auto;float:left;padding:6px 12px">🔒 قفل المستودع</button>
+  <h2>مستودع أبو يزن - الإدارة</h2><p id="wName" style="text-align:center;color:#f3d060;font-weight:bold"></p>
+  <div class="tabs">
+    <button class="active" onclick="tab('t1',this)">📝 ورقة السجل</button>
+    <button onclick="tab('t2',this)">🗂️ فواتير الورشات</button>
+    <button onclick="tab('t3',this)">💵 صندوق أبو يزن</button>
+    <button onclick="tab('t4',this)">🛠️ عهدة العدة</button>
+    <button onclick="tab('t5',this)">💲 الأسعار</button>
+  </div>
+  <datalist id="ilist"></datalist><datalist id="wlist"></datalist>
 
-<div id="workApp" style="display:none">
-<div class="hdr"><div class="brd"><img src="logo.png" onerror="this.style.display='none'"><div><h1 style="font-size:17px">السيد للتعهدات والديكور</h1><span class="sub" id="wName">الإدارة</span></div></div>
-<button onclick="lockAll()" style="width:auto;background:#7f1d1d;color:#fca5a5;padding:8px 14px;font-size:13px">🔒 خروج وقفل</button></div>
-<div class="tabs">
-<button class="active" onclick="tab('t1',this)">📝 السجل</button>
-<button onclick="tab('t2',this)">📖 الدفتر اليومي</button>
-<button onclick="tab('t3',this)">🛠️ عهدة العدة</button>
-<button onclick="tab('t4',this)">💰 الأسعار</button>
-<button onclick="tab('t5',this)">🧮 آلة حاسبة</button>
-</div>
-<div id="t1"><div class="grid">
-<div><label>القطعة:</label><input list="ilist" id="item" oninput="getPrice()"><datalist id="ilist"></datalist></div>
-<div><label>الفردي ($):</label><input type="number" id="price" step="any" oninput="calc()"></div>
-<div><label>الورشة:</label><input type="text" id="work"></div>
-<div><label>العدد:</label><input type="number" id="qty" value="1" step="any" oninput="calc()"></div>
-<div><label>الحالة:</label><select id="stat"><option value="فاتورة">فاتورة</option><option value="مرتجع">مرتجع</option></select></div>
-<div><label>التاريخ:</label><input type="date" id="logDate"></div>
-<div><label>الإجمالي ($):</label><input type="number" id="tot" readonly></div>
-</div><button id="b1" onclick="saveLog()">💾 حفظ في السجل</button>
-<div class="wrap"><table><thead><tr><th>القطعة</th><th>الورشة</th><th>العدد</th><th>الحالة</th><th>الفردي</th><th>الإجمالي</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="logBody"></tbody></table></div></div>
-<div id="t2" style="display:none"><label>اختر التاريخ:</label><input type="date" id="bookDate" onchange="renderBook()">
-<div class="wrap"><table><thead><tr><th>القطعة</th><th>الورشة</th><th>العدد</th><th>الحالة</th><th>الفردي</th><th>الإجمالي</th></tr></thead><tbody id="bookBody"></tbody></table></div></div>
-<div id="t3" style="display:none"><div class="grid">
-<div><label>العدة:</label><input type="text" id="tName"></div>
-<div><label>العدد:</label><input type="number" id="tQty" value="1"></div>
-<div><label>المستلم:</label><input type="text" id="tPerson"></div>
-<div><label>الورشة:</label><input type="text" id="tWork"></div>
-<div><label>التاريخ:</label><input type="date" id="tDate"></div>
-</div><button id="b3" onclick="saveTool()">🛠️ تسجيل خروج عدة</button>
-<div class="wrap"><table><thead><tr><th>العدة</th><th>العدد</th><th>المستلم</th><th>الورشة</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="toolsBody"></tbody></table></div></div>
-<div id="t4" style="display:none"><div class="grid">
-<div><label>اسم القطعة:</label><input type="text" id="nItem"></div>
-<div><label>السعر ($):</label><input type="number" id="nPrice" step="any"></div>
-</div><button id="b2" onclick="savePrice()">💾 حفظ السعر</button>
-<div class="wrap"><table><thead><tr><th>اسم القطعة</th><th>السعر ($)</th><th>إجراء</th></tr></thead><tbody id="priceBody"></tbody></table></div></div>
-<div id="t5" style="display:none;text-align:center">
-<input type="text" id="disp" readonly style="max-width:250px;text-align:left;direction:ltr;font-size:20px;background:#000;color:var(--gl)">
-<div class="cg"><button onclick="disp.value=''" style="background:#7f1d1d">C</button><button onclick="disp.value+='/'">÷</button><button onclick="disp.value+='*'">×</button><button onclick="disp.value+='-'">-</button>
-<button onclick="disp.value+='7'">7</button><button onclick="disp.value+='8'">8</button><button onclick="disp.value+='9'">9</button><button onclick="disp.value+='+'">+</button>
-<button onclick="disp.value+='4'">4</button><button onclick="disp.value+='5'">5</button><button onclick="disp.value+='6'">6</button><button onclick="try{disp.value=eval(disp.value)}catch{disp.value='خطأ'}" style="background:var(--g);color:#000">=</button>
-<button onclick="disp.value+='1'">1</button><button onclick="disp.value+='2'">2</button><button onclick="disp.value+='3'">3</button><button onclick="disp.value+='0'">0</button></div></div>
+  <div id="t1">
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+      <label style="color:#f3d060;white-space:nowrap">📅 تاريخ الورقة:</label>
+      <input id="logDate" type="date" style="max-width:180px">
+      <button onclick="addBatchRow()" style="background:#333;color:#f3d060;border:1px solid #d4af3766;width:auto;padding:9px 14px">+ إضافة سطر</button>
+    </div>
+    <div id="batchRows"></div>
+    <button id="b1" onclick="saveBatch()">💾 حفظ ورقة اليوم في السجل</button>
+    <h3 style="margin-top:18px;font-size:16px">📋 سجل الحركات العام</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th>القطعة</th><th>الورشة/المورد</th><th>العدد</th><th>الحالة</th><th>الإفرادي</th><th>الإجمالي</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="logBody"></tbody></table></div>
+  </div>
+
+  <div id="t2" style="display:none">
+    <div class="grid">
+      <select id="wFilter" onchange="renderWorkBook()"><option value="">-- اختر الورشة أو الكردي --</option></select>
+      <select id="stFilter" onchange="renderWorkBook()"><option value="فاتورة">🧾 دفتر الفواتير</option><option value="مرتجع">↩️ دفتر المرتجعات</option><option value="شراء">🚚 مشتريات الكردي/السوق</option></select>
+    </div>
+    <div class="cards" id="wSummary"></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>القطعة</th><th>الجهة</th><th>العدد</th><th>الحالة</th><th>الإفرادي</th><th>الإجمالي</th><th>التاريخ</th></tr></thead><tbody id="bookBody"></tbody></table></div>
+  </div>
+
+  <div id="t3" style="display:none">
+    <div class="grid">
+      <select id="cType"><option value="paid">📤 مدفوعات (صرف/سلفة/شراء)</option><option value="rec">📥 مقبوضات (وارد للصندوق)</option></select>
+      <input id="cAmt" type="number" placeholder="المبلغ">
+      <select id="cCur"><option value="ل.س">ل.س (ليرة سورية)</option><option value="$">$ (دولار)</option></select>
+      <input id="cNote" placeholder="البيان (اسم العامل / الورشة / التفصيل)">
+      <input id="cDate" type="date">
+    </div>
+    <button id="bc" onclick="saveCash()">💾 تسجيل في صندوق أبو يزن</button>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+      <label style="color:#f3d060">📅 يومية تاريخ:</label><input id="cFilterDate" type="date" onchange="renderCash()" style="max-width:180px">
+    </div>
+    <div class="cards" id="cashCards"></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>المدفوعات</th><th>المقبوضات</th><th>البيان</th><th>العملة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="cashBody"></tbody></table></div>
+  </div>
+
+  <div id="t4" style="display:none">
+    <div class="grid">
+      <input id="tName" placeholder="اسم العدة"><input id="tQty" type="number" value="1" placeholder="العدد">
+      <input id="tPerson" placeholder="المستلم (المعلم)"><input id="tWork" placeholder="الورشة"><input id="tDate" type="date">
+    </div>
+    <button id="b3" onclick="saveTool()">🛠️ تسجيل خروج عدة</button>
+    <div style="overflow-x:auto"><table><thead><tr><th>العدة</th><th>العدد</th><th>المستلم</th><th>الورشة</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="toolsBody"></tbody></table></div>
+  </div>
+
+  <div id="t5" style="display:none">
+    <div class="grid"><input id="nItem" placeholder="اسم القطعة"><input id="nPrice" type="number" placeholder="السعر ($)"></div>
+    <button id="b2" onclick="savePrice()">💾 حفظ السعر</button>
+    <table><thead><tr><th>القطعة</th><th>السعر</th><th>إجراء</th></tr></thead><tbody id="priceBody"></tbody></table>
+  </div>
 </div>
 <script>
-const URL = "https://script.google.com/macros/s/AKfycbx1I6SGwuKGZg5uwl5p8gNoutFAPHkQnUlqAQyuTTM5CUYHLEvjuRSmJMVYdaeoDg2WkQ/exec";
-let prices = [], logs = [], tools = [], editIdx = { log: 0, price: 0, tool: 0 };
+const URL = "PUT_URL_HERE";
+let prices = [], logs = [], tools = [], cash = [], editIdx = { log: 0, price: 0, tool: 0, cash: 0 };
 const today = new Date().toISOString().split('T')[0];
 
-let devId = localStorage.getItem("alsayed_dev");
-if (!devId) {
-  devId = "DEV-" + Math.random().toString(36).substr(2, 9) + "-" + Date.now();
-  localStorage.setItem("alsayed_dev", devId);
-}
+let devId = localStorage.getItem("alsayed_dev") || ("DEV-" + Math.random().toString(36).substr(2, 9) + "-" + Date.now());
+localStorage.setItem("alsayed_dev", devId);
 
 window.onload = () => {
-  logDate.value = today; bookDate.value = today; tDate.value = today;
+  logDate.value = today; cDate.value = today; cFilterDate.value = today; tDate.value = today;
+  for (let i = 0; i < 4; i++) addBatchRow();
+  updateNetBadge();
 };
+window.addEventListener("online", () => { updateNetBadge(); syncQueue(); });
+window.addEventListener("offline", updateNetBadge);
 
-function onGoogleLogin(response) {
-  const payload = JSON.parse(atob(response.credential.split('.')[1]));
-  cWelcome.innerText = "أهلاً بك، " + payload.name;
-  gateBox.style.display = "none";
-  custApp.style.display = "block";
+function updateNetBadge() {
+  const q = JSON.parse(localStorage.getItem("alsayed_queue") || "[]");
+  const base = wName.dataset.base || wName.innerText;
+  if (!navigator.onLine) wName.innerText = base + " 📴 (بدون نت" + (q.length ? ` - ${q.length} بالانتظار` : "") + ")";
+  else if (q.length) wName.innerText = base + ` 🔄 (مزامنة ${q.length}...)`;
+  else wName.innerText = base + " 🟢";
+}
+
+function addBatchRow() {
+  const div = document.createElement("div");
+  div.className = "row-grid";
+  div.innerHTML = `<input list="ilist" class="bi" placeholder="اسم القطعة" oninput="rowCalc(this)"><input list="wlist" class="bw" placeholder="الورشة أو الكردي"><input type="number" class="bq" value="1" placeholder="العدد" oninput="rowCalc(this)"><select class="bs"><option value="فاتورة">فاتورة</option><option value="مرتجع">مرتجع</option><option value="شراء">شراء (الكردي)</option></select><input type="number" class="bp" placeholder="الإفرادي" oninput="rowCalc(this)"><input type="number" class="bt" placeholder="الإجمالي" readonly><button type="button" class="dbtn" style="padding:6px;margin:0" onclick="this.parentElement.remove()">✕</button>`;
+  batchRows.appendChild(div);
+}
+
+function rowCalc(el) {
+  const r = el.parentElement;
+  if (el.classList.contains("bi")) {
+    const f = prices.find(p => p.name === el.value.trim());
+    if (f) r.querySelector(".bp").value = f.price;
+  }
+  const q = parseFloat(r.querySelector(".bq").value) || 0;
+  const p = parseFloat(r.querySelector(".bp").value) || 0;
+  r.querySelector(".bt").value = Number((q * p).toFixed(2));
 }
 
 async function loginWorker() {
   const code = wCode.value.trim();
   if (!code) return alert("أدخل كود التفعيل!");
+  const saved = JSON.parse(localStorage.getItem("alsayed_auth") || "null");
+  if (!navigator.onLine) {
+    if (saved && saved.code === code) { wName.dataset.base = "الموظف: " + saved.name; gateBox.style.display = "none"; workApp.style.display = "block"; updateNetBadge(); load(); return; }
+    return alert("📴 لا يوجد إنترنت! يرجى الاتصال لأول مرة لتفعيل الكود.");
+  }
   wBtn.innerText = "⏳ جاري التحقق...";
-  const r = await fetch(URL, {
-    method: "POST",
-    body: JSON.stringify({ action: "loginWorker", code: code, deviceId: devId })
-  });
-  const res = await r.json();
-  wBtn.innerText = "🔒 دخول النظام";
-  if (res.ok) {
-    wName.innerText = "الموظف: " + res.name;
-    gateBox.style.display = "none";
-    workApp.style.display = "block";
-    load();
-  } else {
-    alert(res.msg);
+  try {
+    const r = await fetch(URL, { method: "POST", body: JSON.stringify({ action: "loginWorker", code, deviceId: devId }) });
+    const res = await r.json();
+    wBtn.innerText = "🔒 دخول النظام";
+    if (res.ok) { localStorage.setItem("alsayed_auth", JSON.stringify({ code, name: res.name })); wName.dataset.base = "الموظف: " + res.name; gateBox.style.display = "none"; workApp.style.display = "block"; updateNetBadge(); load(); }
+    else alert(res.msg);
+  } catch (e) {
+    wBtn.innerText = "🔒 دخول النظام";
+    if (saved && saved.code === code) { wName.dataset.base = "الموظف: " + saved.name; gateBox.style.display = "none"; workApp.style.display = "block"; updateNetBadge(); load(); }
+    else alert("تعذر الاتصال بالسيرفر!");
   }
 }
 
-function lockAll() {
-  location.reload();
-}
-
+function lockAll() { location.reload(); }
 function tab(id, btn) {
-  ["t1", "t2", "t3", "t4", "t5"].forEach(t => {
-    document.getElementById(t).style.display = (t === id ? "block" : "none");
-  });
+  ["t1", "t2", "t3", "t4", "t5"].forEach(t => document.getElementById(t).style.display = (t === id ? "block" : "none"));
   document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
 }
-async function load() {
-  const r = await fetch(URL);
-  const d = await r.json();
-  prices = d.prices.slice(1).map((x, i) => ({ row: i + 2, name: String(x[0]).trim(), price: parseFloat(x[1]) || 0 }));
-  logs = d.logs.slice(1).map((x, i) => ({ row: i + 2, d: x }));
-  tools = d.tools.slice(1).map((x, i) => ({ row: i + 2, d: x }));
-
-  ilist.innerHTML = prices.map(p => `<option value="${p.name}">`).join("");
-  priceBody.innerHTML = prices.map(p => `<tr><td>${p.name}</td><td style="color:#f3d060">${p.price} $</td><td><button class="abtn ebtn" onclick="editP(${p.row},'${p.name}',${p.price})">✏️</button><button class="abtn dbtn" onclick="delRow('delPrice',${p.row})">🗑️</button></td></tr>`).join("");
-  logBody.innerHTML = [...logs].reverse().map(l => `<tr><td>${l.d[0]}</td><td>${l.d[1]}</td><td>${l.d[2]}</td><td>${l.d[3]}</td><td>${l.d[4]} $</td><td style="color:#f3d060">${l.d[5]} $</td><td>${l.d[6] || ""}</td><td><button class="abtn ebtn" onclick='editL(${JSON.stringify(l)})'>✏️</button><button class="abtn dbtn" onclick="delRow('delLog',${l.row})">🗑️</button></td></tr>`).join("");
-  renderBook();
-  renderTools();
+async function sendOrQueue(payload) {
+  if (!navigator.onLine) {
+    const q = JSON.parse(localStorage.getItem("alsayed_queue") || "[]");
+    q.push(payload); localStorage.setItem("alsayed_queue", JSON.stringify(q));
+    updateNetBadge(); alert("📴 تم الحفظ بذاكرة الجوال! رح ينرفع تلقائياً عند توفر الإنترنت."); return;
+  }
+  await fetch(URL, { method: "POST", body: JSON.stringify(payload) });
 }
 
-function renderBook() {
-  const f = logs.filter(l => String(l.d[6]).startsWith(bookDate.value));
-  bookBody.innerHTML = f.length ? f.map(l => `<tr><td>${l.d[0]}</td><td>${l.d[1]}</td><td>${l.d[2]}</td><td>${l.d[3]}</td><td>${l.d[4]} $</td><td style="color:#f3d060">${l.d[5]} $</td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:#94a3b8">لا توجد حركات</td></tr>`;
+async function syncQueue() {
+  const q = JSON.parse(localStorage.getItem("alsayed_queue") || "[]");
+  if (!q.length || !navigator.onLine) return;
+  updateNetBadge(); const rem = [];
+  for (const item of q) { try { await fetch(URL, { method: "POST", body: JSON.stringify(item) }); } catch (e) { rem.push(item); } }
+  localStorage.setItem("alsayed_queue", JSON.stringify(rem)); updateNetBadge();
+  if (!rem.length) load();
+}
+
+async function load() {
+  let d = JSON.parse(localStorage.getItem("alsayed_cache") || "null");
+  if (navigator.onLine) {
+    try { await syncQueue(); const r = await fetch(URL); d = await r.json(); localStorage.setItem("alsayed_cache", JSON.stringify(d)); } catch (e) {}
+  }
+  if (!d) return;
+  prices = (d.prices || []).slice(1).map((x, i) => ({ row: i + 2, name: String(x[0]).trim(), price: parseFloat(x[1]) || 0 }));
+  logs = (d.logs || []).slice(1).map((x, i) => ({ row: i + 2, d: x }));
+  tools = (d.tools || []).slice(1).map((x, i) => ({ row: i + 2, d: x }));
+  cash = (d.cash || []).slice(1).map((x, i) => ({ row: i + 2, d: x }));
+
+  ilist.innerHTML = prices.map(p => `<option value="${p.name}">`).join("");
+  const ws = [...new Set(logs.map(l => String(l.d[1]).trim()).filter(Boolean))];
+  wlist.innerHTML = ws.map(w => `<option value="${w}">`).join("");
+  const curW = wFilter.value;
+  wFilter.innerHTML = `<option value="">-- كل الورشات والكردي --</option>` + ws.map(w => `<option value="${w}">${w}</option>`).join("");
+  wFilter.value = curW;
+
+  priceBody.innerHTML = prices.map(p => `<tr><td>${p.name}</td><td style="color:#f3d060">${p.price} $</td><td><button class="abtn ebtn" onclick="editP(${p.row},'${p.name}',${p.price})">✏️</button><button class="abtn dbtn" onclick="delRow('delPrice',${p.row})">🗑️</button></td></tr>`).join("");
+  logBody.innerHTML = [...logs].reverse().map(l => `<tr><td>${l.d[0]}</td><td>${l.d[1]}</td><td>${l.d[2]}</td><td>${l.d[3]}</td><td>${l.d[4]} $</td><td style="color:#f3d060">${l.d[5]} $</td><td>${String(l.d[6] || "").slice(0, 10)}</td><td><button class="abtn ebtn" onclick='editL(${JSON.stringify(l)})'>✏️</button><button class="abtn dbtn" onclick="delRow('delLog',${l.row})">🗑️</button></td></tr>`).join("");
+  renderWorkBook(); renderCash(); renderTools();
+}
+
+async function saveBatch() {
+  if (editIdx.log) {
+    const r = batchRows.firstElementChild;
+    const item = r.querySelector(".bi").value.trim(), workshop = r.querySelector(".bw").value.trim();
+    if (!item || !workshop) return alert("أكمل البيانات!");
+    b1.innerText = "⏳ جاري التحديث...";
+    await sendOrQueue({ action: "editLog", row: editIdx.log, item, workshop, qty: r.querySelector(".bq").value, status: r.querySelector(".bs").value, unitPrice: r.querySelector(".bp").value, total: r.querySelector(".bt").value, date: logDate.value });
+    editIdx.log = 0; batchRows.innerHTML = ""; for (let i = 0; i < 4; i++) addBatchRow();
+    b1.innerText = "💾 حفظ ورقة اليوم في السجل"; load(); return;
+  }
+  const items = [];
+  document.querySelectorAll("#batchRows .row-grid").forEach(r => {
+    const item = r.querySelector(".bi").value.trim(), workshop = r.querySelector(".bw").value.trim();
+    if (item && workshop) items.push({ item, workshop, qty: r.querySelector(".bq").value || 1, status: r.querySelector(".bs").value, unitPrice: r.querySelector(".bp").value || 0, total: r.querySelector(".bt").value || 0, date: logDate.value });
+  });
+  if (!items.length) return alert("أدخل سطراً واحداً على الأقل!");
+  b1.innerText = "⏳ جاري حفظ الورقة...";
+  await sendOrQueue({ action: "addLogsBatch", items });
+  batchRows.innerHTML = ""; for (let i = 0; i < 4; i++) addBatchRow();
+  b1.innerText = "💾 حفظ ورقة اليوم في السجل"; load();
+}
+function editL(l) {
+  editIdx.log = l.row; batchRows.innerHTML = ""; addBatchRow();
+  const r = batchRows.firstElementChild;
+  r.querySelector(".bi").value = l.d[0]; r.querySelector(".bw").value = l.d[1]; r.querySelector(".bq").value = l.d[2];
+  r.querySelector(".bs").value = l.d[3]; r.querySelector(".bp").value = l.d[4]; r.querySelector(".bt").value = l.d[5];
+  logDate.value = String(l.d[6] || "").slice(0, 10); b1.innerText = "🔄 تحديث السطر"; window.scrollTo(0, 0);
+}
+
+function renderWorkBook() {
+  const wf = wFilter.value, sf = stFilter.value;
+  const f = logs.filter(l => (!wf || String(l.d[1]).trim() === wf) && String(l.d[3]).trim() === sf);
+  const sum = f.reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
+  wSummary.innerHTML = `<div class="card"><div style="color:#94a3b8;font-size:12px">الجهة المختارة</div><div style="font-size:16px;font-weight:bold;color:#fff">${wf || "الكل"}</div></div><div class="card"><div style="color:#94a3b8;font-size:12px">إجمالي ${sf}</div><div style="font-size:18px;font-weight:bold;color:#f3d060">${Number(sum.toFixed(2))} $</div></div>`;
+  bookBody.innerHTML = f.length ? f.map(l => `<tr><td>${l.d[0]}</td><td>${l.d[1]}</td><td>${l.d[2]}</td><td>${l.d[3]}</td><td>${l.d[4]} $</td><td style="color:#f3d060">${l.d[5]} $</td><td>${String(l.d[6] || "").slice(0, 10)}</td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;color:#94a3b8">لا توجد بيانات</td></tr>`;
+}
+
+async function saveCash() {
+  const amt = parseFloat(cAmt.value);
+  if (!amt || !cNote.value.trim()) return alert("أدخل المبلغ والبيان!");
+  bc.innerText = "⏳ جاري الحفظ...";
+  const paid = cType.value === "paid" ? amt : 0, received = cType.value === "rec" ? amt : 0;
+  const act = editIdx.cash ? "editCash" : "addCash";
+  await sendOrQueue({ action: act, row: editIdx.cash, paid, received, note: cNote.value.trim(), currency: cCur.value, date: cDate.value });
+  editIdx.cash = 0; cAmt.value = ""; cNote.value = ""; bc.innerText = "💾 تسجيل في صندوق أبو يزن"; load();
+}
+
+function editC(c) {
+  editIdx.cash = c.row; const p = parseFloat(c.d[0]) || 0, r = parseFloat(c.d[1]) || 0;
+  cType.value = p > 0 ? "paid" : "rec"; cAmt.value = p > 0 ? p : r; cNote.value = c.d[2]; cCur.value = c.d[3] || "ل.س";
+  cDate.value = String(c.d[4] || "").slice(0, 10); bc.innerText = "🔄 تحديث الحركة"; window.scrollTo(0, 0);
+}
+
+function renderCash() {
+  const dt = cFilterDate.value;
+  const f = cash.filter(c => !dt || String(c.d[4] || "").startsWith(dt));
+  let pSyp = 0, rSyp = 0, pUsd = 0, rUsd = 0;
+  f.forEach(c => {
+    const p = parseFloat(c.d[0]) || 0, r = parseFloat(c.d[1]) || 0;
+    if (String(c.d[3]).trim() === "$") { pUsd += p; rUsd += r; } else { pSyp += p; rSyp += r; }
+  });
+  cashCards.innerHTML = `<div class="card"><div style="color:#94a3b8;font-size:12px">المصرف (ل.س / $)</div><div style="color:#f87171;font-weight:bold">${pSyp.toLocaleString()} ل.س | ${pUsd} $</div></div><div class="card"><div style="color:#94a3b8;font-size:12px">الكلي الوارد (ل.س / $)</div><div style="color:#4ade80;font-weight:bold">${rSyp.toLocaleString()} ل.س | ${rUsd} $</div></div><div class="card"><div style="color:#94a3b8;font-size:12px">المتبقي بالصندوق</div><div style="color:#f3d060;font-weight:bold">${(rSyp - pSyp).toLocaleString()} ل.س | ${Number((rUsd - pUsd).toFixed(2))} $</div></div>`;
+  cashBody.innerHTML = f.length ? f.map(c => `<tr><td style="color:#f87171">${c.d[0] || 0}</td><td style="color:#4ade80">${c.d[1] || 0}</td><td>${c.d[2]}</td><td>${c.d[3]}</td><td>${String(c.d[4] || "").slice(0, 10)}</td><td><button class="abtn ebtn" onclick='editC(${JSON.stringify(c)})'>✏️</button><button class="abtn dbtn" onclick="delRow('delCash',${c.row})">🗑️</button></td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:#94a3b8">لا توجد حركات بهذا التاريخ</td></tr>`;
 }
 
 function renderTools() {
-  toolsBody.innerHTML = [...tools].reverse().map(t => `<tr><td>${t.d[0]}</td><td>${t.d[1]}</td><td>${t.d[2]}</td><td>${t.d[3]}</td><td>${t.d[4]}</td><td>${t.d[5] === "خارج المستودع" ? `<button class="abtn rbtn" onclick="retTool(${t.row})">↩️ إرجاع</button>` : t.d[5]}</td><td><button class="abtn ebtn" onclick='editT(${JSON.stringify(t)})'>✏️</button><button class="abtn dbtn" onclick="delRow('delTool',${t.row})">🗑️</button></td></tr>`).join("");
+  toolsBody.innerHTML = [...tools].reverse().map(t => `<tr><td>${t.d[0]}</td><td>${t.d[1]}</td><td>${t.d[2]}</td><td>${t.d[3]}</td><td>${String(t.d[4] || "").slice(0, 10)}</td><td>${t.d[5] === "خارج المستودع" ? `<button class="abtn rbtn" onclick="retTool(${t.row})">↩️ إرجاع</button>` : t.d[5]}</td><td><button class="abtn ebtn" onclick='editT(${JSON.stringify(t)})'>✏️</button><button class="abtn dbtn" onclick="delRow('delTool',${t.row})">🗑️</button></td></tr>`).join("");
 }
 
-function getPrice() { const f = prices.find(p => p.name === item.value.trim()); price.value = f ? f.price : ""; calc(); }
-function calc() { tot.value = Number(((parseFloat(qty.value) || 0) * (parseFloat(price.value) || 0)).toFixed(2)); }
-
-function editL(l) { editIdx.log = l.row; item.value = l.d[0]; work.value = l.d[1]; qty.value = l.d[2]; stat.value = l.d[3]; price.value = l.d[4]; tot.value = l.d[5]; logDate.value = String(l.d[6]).split('T')[0]; b1.innerText = "🔄 تحديث السجل"; window.scrollTo(0, 0); }
-async function saveLog() {
-  if (!item.value.trim() || !work.value.trim()) return alert("أكمل البيانات!");
-  b1.innerText = "⏳ جاري الحفظ...";
-  const act = editIdx.log ? "editLog" : "addLog";
-  await fetch(URL, { method: "POST", body: JSON.stringify({ action: act, row: editIdx.log, item: item.value.trim(), workshop: work.value.trim(), qty: qty.value, status: stat.value, unitPrice: price.value, total: tot.value, date: logDate.value }) });
-  editIdx.log = 0; item.value = ""; price.value = ""; tot.value = ""; b1.innerText = "💾 حفظ في السجل"; load();
-}
-
-function editT(t) { editIdx.tool = t.row; tName.value = t.d[0]; tQty.value = t.d[1]; tPerson.value = t.d[2]; tWork.value = t.d[3]; tDate.value = String(t.d[4]).split('T')[0]; b3.innerText = "🔄 تحديث العدة"; window.scrollTo(0, 0); }
+function editT(t) { editIdx.tool = t.row; tName.value = t.d[0]; tQty.value = t.d[1]; tPerson.value = t.d[2]; tWork.value = t.d[3]; tDate.value = String(t.d[4] || "").slice(0, 10); b3.innerText = "🔄 تحديث العدة"; window.scrollTo(0, 0); }
 async function saveTool() {
   if (!tName.value.trim() || !tPerson.value.trim()) return alert("أكمل البيانات!");
   b3.innerText = "⏳ جاري الحفظ...";
   const act = editIdx.tool ? "editTool" : "addTool";
-  await fetch(URL, { method: "POST", body: JSON.stringify({ action: act, row: editIdx.tool, toolName: tName.value.trim(), qty: tQty.value, person: tPerson.value.trim(), workshop: tWork.value.trim(), date: tDate.value }) });
+  await sendOrQueue({ action: act, row: editIdx.tool, toolName: tName.value.trim(), qty: tQty.value, person: tPerson.value.trim(), workshop: tWork.value.trim(), date: tDate.value });
   editIdx.tool = 0; tName.value = ""; tPerson.value = ""; tWork.value = ""; b3.innerText = "🛠️ تسجيل خروج عدة"; load();
 }
 
@@ -198,12 +301,13 @@ async function savePrice() {
   if (!nItem.value.trim() || !nPrice.value) return alert("أكمل البيانات!");
   b2.innerText = "⏳ جاري الحفظ...";
   const act = editIdx.price ? "editPrice" : "addPrice";
-  await fetch(URL, { method: "POST", body: JSON.stringify({ action: act, row: editIdx.price, item: nItem.value.trim(), price: nPrice.value }) });
+  await sendOrQueue({ action: act, row: editIdx.price, item: nItem.value.trim(), price: nPrice.value });
   editIdx.price = 0; nItem.value = ""; nPrice.value = ""; b2.innerText = "💾 حفظ السعر"; load();
 }
 
-async function retTool(rowIndex) { await fetch(URL, { method: "POST", body: JSON.stringify({ action: "returnTool", rowIndex }) }); load(); }
-async function delRow(action, row) { if (confirm("هل أنت متأكد من الحذف نهائياً؟")) { await fetch(URL, { method: "POST", body: JSON.stringify({ action, row }) }); load(); } }
+async function retTool(rowIndex) { await sendOrQueue({ action: "returnTool", rowIndex }); load(); }
+async function delRow(action, row) { if (confirm("هل أنت متأكد من الحذف نهائياً؟")) { await sendOrQueue({ action, row }); load(); } }
 </script>
 </body>
 </html>
+ر
