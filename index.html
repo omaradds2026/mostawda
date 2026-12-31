@@ -334,9 +334,23 @@ function renderWorkBook() {
   const pageMatch = allMatch.filter(l => String(l.d[6] || "").slice(0, 10) === dt);
   const pageSum = pageMatch.reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
   const totSum = allMatch.reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
-  wSummary.innerHTML = `<div class="card"><div style="color:#94a3b8;font-size:12px">مجموع هذه الصفحة (${dt})</div><div style="font-size:17px;font-weight:bold;color:#fff">${Number(pageSum.toFixed(2))} $</div></div><div class="card"><div style="color:#94a3b8;font-size:12px">الإجمالي العام (${wf || "الكل"} - ${sf})</div><div style="font-size:18px;font-weight:bold;color:#f3d060">${Number(totSum.toFixed(2))} $</div></div>`;
+  const invAll = logs.filter(l => (!wf || String(l.d[1]).trim() === wf) && String(l.d[3]).trim() === "فاتورة").reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
+  const retAll = logs.filter(l => (!wf || String(l.d[1]).trim() === wf) && String(l.d[3]).trim() === "مرتجع").reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
+  const netAll = Number((invAll - retAll).toFixed(2));
+  wSummary.innerHTML = `<div class="card"><div style="color:#94a3b8;font-size:12px">مجموع الصفحة (${dt})</div><div style="font-size:16px;font-weight:bold;color:#fff">${Number(pageSum.toFixed(2))} $</div></div><div class="card"><div style="color:#94a3b8;font-size:12px">إجمالي (${sf})</div><div style="font-size:16px;font-weight:bold;color:#f3d060">${Number(totSum.toFixed(2))} $</div></div><div class="card" style="border-color:#4ade80"><div style="color:#94a3b8;font-size:12px">الصافي (فواتير - مرتجع)</div><div style="font-size:17px;font-weight:bold;color:#4ade80">${netAll} $</div><button onclick="printStatement()" style="margin-top:6px;padding:6px;font-size:12px">🖨️ طباعة كشف حساب (PDF)</button></div>`;
   bookBody.innerHTML = pageMatch.length ? pageMatch.map(l => `<tr><td>${l.d[0]}</td><td>${l.d[1]}</td><td>${l.d[2]}</td><td>${l.d[3]}</td><td>${l.d[4]} $</td><td style="color:#f3d060">${l.d[5]} $</td><td><button class="abtn ebtn" onclick='editL(${JSON.stringify(l)})'>✏️</button><button class="abtn dbtn" onclick="delRow('delLog',${l.row})">🗑️</button></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;color:#94a3b8">لا توجد بيانات</td></tr>`;
 }
+
+function printStatement() {
+  const wf = wFilter.value || "كافة الورشات";
+  const rows = logs.filter(l => (!wFilter.value || String(l.d[1]).trim() === wFilter.value) && (String(l.d[3]).trim() === "فاتورة" || String(l.d[3]).trim() === "مرتجع"));
+  const inv = rows.filter(l => String(l.d[3]).trim() === "فاتورة").reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
+  const ret = rows.filter(l => String(l.d[3]).trim() === "مرتجع").reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
+  const w = window.open("", "_blank");
+  w.document.write(`<html dir="rtl" lang="ar"><head><title>كشف حساب - ${wf}</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#000}h2,p{text-align:center;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #444;padding:8px;text-align:right;font-size:13px}th{background:#eee}.tot{margin-top:16px;font-size:15px;font-weight:bold;line-height:1.8}</style></head><body><h2>شركة السيد للتعهدات والديكور</h2><p>كشف حساب تفصيلي للجهة: <b>${wf}</b> | التاريخ: ${today}</p><table><thead><tr><th>التاريخ</th><th>القطعة</th><th>العدد</th><th>الحالة</th><th>الإفرادي</th><th>الإجمالي</th></tr></thead><tbody>${rows.map(l => `<tr><td>${String(l.d[6]||"").slice(0,10)}</td><td>${l.d[0]}</td><td>${l.d[2]}</td><td>${l.d[3]}</td><td>${l.d[4]} $</td><td>${l.d[5]} $</td></tr>`).join("")}</tbody></table><div class="tot">إجمالي الفواتير: ${Number(inv.toFixed(2))} $ | إجمالي المرتجعات: ${Number(ret.toFixed(2))} $<br>الصافي المطلوب: ${Number((inv - ret).toFixed(2))} $</div><script>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
 async function saveCash() {
   const amt = parseFloat(cAmt.value);
   if (!amt || !cNote.value.trim()) return alert("أدخل المبلغ والبيان!");
