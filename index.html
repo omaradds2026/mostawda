@@ -185,7 +185,7 @@ async function loginWorker() {
   }
   wBtn.innerText = "⏳ جاري التحقق...";
   try {
-    const r = await fetch(URL, { method: "POST", body: JSON.stringify({ action: "loginWorker", code, deviceId: devId }) });
+        const r = await fetch(URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "loginWorker", code, deviceId: devId }) });
     const res = await r.json();
     wBtn.innerText = "🔒 دخول النظام";
     if (res.ok) { localStorage.setItem("alsayed_auth", JSON.stringify({ code, name: res.name })); wName.dataset.base = "الموظف: " + res.name; gateBox.style.display = "none"; workApp.style.display = "block"; updateNetBadge(); load(); }
