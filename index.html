@@ -347,7 +347,7 @@ function printStatement() {
   const inv = rows.filter(l => String(l.d[3]).trim() === "فاتورة").reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
   const ret = rows.filter(l => String(l.d[3]).trim() === "مرتجع").reduce((a, b) => a + (parseFloat(b.d[5]) || 0), 0);
   const w = window.open("", "_blank");
-  w.document.write(`<html dir="rtl" lang="ar"><head><title>كشف حساب - ${wf}</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#000}h2,p{text-align:center;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #444;padding:8px;text-align:right;font-size:13px}th{background:#eee}.tot{margin-top:16px;font-size:15px;font-weight:bold;line-height:1.8}</style></head><body><h2>شركة السيد للتعهدات والديكور</h2><p>كشف حساب تفصيلي للجهة: <b>${wf}</b> | التاريخ: ${today}</p><table><thead><tr><th>التاريخ</th><th>القطعة</th><th>العدد</th><th>الحالة</th><th>الإفرادي</th><th>الإجمالي</th></tr></thead><tbody>${rows.map(l => `<tr><td>${String(l.d[6]||"").slice(0,10)}</td><td>${l.d[0]}</td><td>${l.d[2]}</td><td>${l.d[3]}</td><td>${l.d[4]} $</td><td>${l.d[5]} $</td></tr>`).join("")}</tbody></table><div class="tot">إجمالي الفواتير: ${Number(inv.toFixed(2))} $ | إجمالي المرتجعات: ${Number(ret.toFixed(2))} $<br>الصافي المطلوب: ${Number((inv - ret).toFixed(2))} $</div><script>window.print()<\/script></body></html>`);
+  w.document.write(`<html dir="rtl" lang="ar"><head><title>كشف حساب - ${wf}</title>...
   w.document.close();
 }
 
