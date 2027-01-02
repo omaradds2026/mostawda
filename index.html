@@ -477,6 +477,7 @@ async function savePrice() {
 
 async function retTool(r) { await sendOrQueue({ action: "returnTool", rowIndex: r }); load(); }
 async function delRow(a, r) { if (confirm("هل أنت متأكد من الحذف نهائياً؟")) { await sendOrQueue({ action: a, row: r }); load(); } }
+  document.addEventListener("visibilitychange", () => { if (document.hidden && adminApp.style.display === "block") lockAll(); });
 </script>
 </body>
 </html>
