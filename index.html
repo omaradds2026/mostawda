@@ -5,9 +5,9 @@
 <title>السيد للتعهدات والديكور</title>
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--hue:45;--lamp-on:0}
-*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#070707;color:#f8fafc;transition:background .5s}
-body.on{background:radial-gradient(circle at 50% 18%,hsla(var(--hue),85%,45%,.16),#070707 65%)}
+:root{--hue:45;--c:hsl(var(--hue),88%,55%);--c2:hsl(var(--hue),85%,38%)}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#020202;color:#f8fafc;transition:background .5s}
+body.on{background:radial-gradient(circle at 50% 18%,hsla(var(--hue),90%,48%,.24),#030303 68%)}
 .box{max-width:960px;margin:16px auto;padding:18px;background:#141414;border:1px solid #d4af3744;border-radius:14px}
 h2,h3{color:#f3d060;margin:0 0 12px;text-align:center}.logo{width:72px;height:72px;border-radius:50%;display:block;margin:0 auto 10px;border:2px solid #d4af37;object-fit:cover}
 input,select,button{width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#1f1f1f;color:#fff;font-size:15px}
@@ -23,19 +23,26 @@ table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}th,td{pa
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}.card{background:#1b1b1b;border:1px solid #d4af3744;padding:12px;border-radius:10px;text-align:center}
 .gate-wrap{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;max-width:860px;margin:28px auto;padding:12px}
 .lamp-area{position:relative;width:190px;height:310px;display:flex;flex-direction:column;align-items:center;user-select:none}
-.lamp-head{width:120px;height:56px;background:linear-gradient(180deg,#262626,#111);border:2px solid #d4af37;border-radius:60px 60px 10px 10px;z-index:2;position:relative}
-.lamp-bulb{width:34px;height:18px;background:#333;border-radius:0 0 20px 20px;margin:-2px auto 0;transition:.3s}
-body.on .lamp-bulb{background:hsl(var(--hue),95%,65%);box-shadow:0 0 25px hsl(var(--hue),95%,60%)}
-.lamp-beam{position:absolute;top:56px;width:240px;height:240px;background:conic-gradient(from 155deg at 50% 0%,transparent 0deg,hsla(var(--hue),90%,55%,.32) 25deg,transparent 50deg);opacity:0;pointer-events:none;transition:opacity .4s}
+.lamp-head{width:120px;height:56px;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border:2px solid #444;border-radius:60px 60px 10px 10px;z-index:2;position:relative;transition:.4s}
+body.on .lamp-head{border-color:var(--c);box-shadow:0 0 18px hsla(var(--hue),90%,55%,.35)}
+.lamp-bulb{width:34px;height:18px;background:#1a1a1a;border-radius:0 0 20px 20px;margin:-2px auto 0;transition:.3s}
+body.on .lamp-bulb{background:hsl(var(--hue),95%,68%);box-shadow:0 0 30px var(--c)}
+.lamp-beam{position:absolute;top:56px;width:280px;height:260px;background:conic-gradient(from 150deg at 50% 0%,transparent 0deg,hsla(var(--hue),95%,58%,.38) 30deg,transparent 60deg);opacity:0;pointer-events:none;transition:opacity .4s}
 body.on .lamp-beam{opacity:1}
-.lamp-arm{width:8px;height:195px;background:linear-gradient(90deg,#8a6914,#d4af37,#8a6914);border-radius:4px;margin-top:-12px}
-.lamp-base{width:110px;height:14px;background:#d4af37;border-radius:10px 10px 2px 2px}
+.lamp-arm{width:8px;height:195px;background:#222;border-radius:4px;margin-top:-12px;transition:.4s}
+body.on .lamp-arm{background:linear-gradient(90deg,var(--c2),var(--c),var(--c2))}
+.lamp-base{width:110px;height:14px;background:#222;border-radius:10px 10px 2px 2px;transition:.4s}
+body.on .lamp-base{background:var(--c)}
 #cord{position:absolute;top:54px;right:46px;width:28px;display:flex;flex-direction:column;align-items:center;cursor:grab;z-index:5;transition:transform .2s}
-#cord:active{cursor:grabbing}
-.cord-line{width:2px;height:85px;background:#d4af37;transition:height .15s}
-.cord-knob{width:16px;height:16px;border-radius:50%;background:#111;border:3px solid #d4af37;box-shadow:0 0 8px #d4af3788}
-.gate-card{flex:1;min-width:300px;max-width:420px;margin:0;transition:box-shadow .4s,border-color .4s,opacity .4s;opacity:.72}
-body.on .gate-card{opacity:1;border-color:hsl(var(--hue),85%,55%);box-shadow:0 0 32px hsla(var(--hue),85%,50%,.28)}
+.cord-line{width:2px;height:85px;background:#555;transition:.2s}
+body.on .cord-line{background:var(--c)}
+.cord-knob{width:16px;height:16px;border-radius:50%;background:#111;border:3px solid #888;box-shadow:0 0 10px #ffffff33;transition:.3s}
+body.on .cord-knob{border-color:var(--c);box-shadow:0 0 12px var(--c)}
+.gate-card{flex:1;min-width:300px;max-width:420px;margin:0;transition:all .5s;opacity:.14;filter:brightness(.45);border-color:#222}
+body.on .gate-card{opacity:1;filter:brightness(1);border-color:var(--c);box-shadow:0 0 40px hsla(var(--hue),90%,50%,.32)}
+body.on .gate-card h2,body.on .gate-card h3{color:var(--c)!important;transition:color .4s}
+body.on .gate-card .logo{border-color:var(--c);box-shadow:0 0 18px hsla(var(--hue),90%,50%,.4)}
+body.on #wBtn{background:linear-gradient(135deg,var(--c),var(--c2));color:#000;transition:background .4s}
 @media(max-width:650px){.row-grid{grid-template-columns:1fr 1fr;gap:6px}.lamp-area{height:230px}.lamp-arm{height:125px}}
 </style></head><body>
 
