@@ -185,7 +185,15 @@ const hues = new Array(45, 190, 345, 150, 275);
 let step = -1, dragY = 0, dragged = false;
 const cord = document.getElementById("cord"), cordLine = document.getElementById("cordLine");
 
-function pullAnim() { cordLine.style.height = "118px"; setTimeout(() => cordLine.style.height = "85px", 180); }
+const ac = new (window.AudioContext || window.webkitAudioContext)();
+function playClick(freq) {
+  if (ac.state === "suspended") ac.resume();
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(freq, ac.currentTime);
+  g.gain.setValueAtTime(0.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.045);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.045);
+}
+function pullAnim() { playClick(520); cordLine.style.height = "118px"; setTimeout(() => cordLine.style.height = "85px", 180); }
 function setHue(h) { document.documentElement.style.setProperty("--hue", h); }
 
 cord.addEventListener("pointerdown", e => { dragY = e.clientY; dragged = false; cord.setPointerCapture(e.pointerId); });
@@ -200,6 +208,7 @@ cord.addEventListener("pointerup", e => {
   dragY = 0; cordLine.style.height = "85px";
   if (wasDragged) {
     const isOn = document.body.classList.toggle("on");
+    playClick(340);
     if (isOn) { step = 0; setHue(hues[0]); } else { step = -1; }
   } else {
     if (!document.body.classList.contains("on")) {
